@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anubhav Raj | Software Engineer</title>
+<meta name="description" content="Anubhav Raj - Software Engineering student at Delhi Technological University. Backend, full-stack and systems projects: QueryMind, a C++ Deep Packet Inspection engine, and a real-time chess game.">
+<meta property="og:title" content="Anubhav Raj | Software Engineer">
+<meta property="og:description" content="Backend, full-stack and systems engineering projects by Anubhav Raj, DTU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#17202b; --line:#233041;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#5eead4; --accent2:#7dd3fc;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;
+       background-image:radial-gradient(circle at 15% -10%,rgba(94,234,212,.10),transparent 40%),
+                        radial-gradient(circle at 90% 10%,rgba(125,211,252,.08),transparent 35%);}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,15,20,.75);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:20px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+
+  /* hero */
+  header{padding:96px 0 72px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);border:1px solid rgba(94,234,212,.35);
+       padding:6px 12px;border-radius:999px;background:rgba(94,234,212,.06)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(40px,7vw,68px);line-height:1.05;margin:22px 0 14px;letter-spacing:-1.5px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:19px;color:var(--muted);max-width:680px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;
+       border:1px solid var(--line);background:var(--panel);transition:.2s}
+  .btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#06201c;border-color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .stat b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:28px;color:var(--accent)}
+  .stat small{color:var(--muted);font-size:13px}
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:13px;color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+  h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:34px;margin:6px 0 28px;letter-spacing:-.5px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.2s}
+  .card:hover{border-color:#33475e}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .card h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:21px}
+  .date{font-size:13px;color:var(--muted)}
+  .role{color:var(--accent2);font-weight:500;margin-top:2px}
+  ul.points{margin:14px 0 0 18px;color:#c9d4de}
+  ul.points li{margin:6px 0}
+  ul.points b{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:#b8c4cf}
+
+  .projects{display:grid;gap:20px}
+  .project .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .metric{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .metric b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;color:var(--accent)}
+  .metric span{font-size:12.5px;color:var(--muted)}
+  .plinks{display:flex;gap:10px}
+  .plink{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+  .plink:hover{border-color:var(--accent);color:var(--accent)}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skills h4{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:10px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ach li{margin:10px 0}
+
+  .edu{display:grid;gap:12px}
+  .edu .card{padding:18px 22px}
+
+  footer{border-top:1px solid var(--line);padding:56px 0 40px;text-align:center}
+  footer h2{margin-bottom:10px}
+  footer p{color:var(--muted)}
+  .copy{margin-top:40px;font-size:13px;color:#6b7785}
+
+  @media (max-width:760px){
+    .links{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+    .project .metrics{grid-template-columns:1fr 1fr}
+    header{padding:64px 0 48px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">anubhav<span>.</span>raj</a>
+    <div class="links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="tag mono"><span class="dot"></span>Open to SDE roles · 2027 graduate</span>
+    <h1>Hi, I'm Anubhav Raj.<br><span class="grad">I build fast, reliable software.</span></h1>
+    <p class="lead">Software Engineering student at Delhi Technological University. I work on backend systems, full-stack web apps and low-level networking in C++, from AI database copilots to packet-inspection engines.</p>
+    <div class="cta">
+      <a class="btn primary" href="resume.pdf" target="_blank">Download Resume</a>
+      <a class="btn" href="https://github.com/anubhavraj4u" target="_blank">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/anubhavraj4u/" target="_blank">LinkedIn</a>
+      <a class="btn" href="mailto:anubhavraj4u@gmail.com">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1758</b><small>LeetCode rating</small></div>
+      <div class="stat"><b>1200+</b><small>DSA problems solved</small></div>
+      <div class="stat"><b>8.36</b><small>CGPA at DTU</small></div>
+      <div class="stat"><b>Top 1.5%</b><small>JEE Main 2023</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker mono">01 · Experience</div>
+    <h2>Work Experience</h2>
+    <div class="card">
+      <div class="row"><h3>Innthink Technologies</h3><span class="date mono">May 2026 – Jul 2026</span></div>
+      <div class="role">Software Engineering Intern</div>
+      <ul class="points">
+        <li>Developed a <b>multi-channel notification system</b> delivering in-app, email and push notifications across <b>3 channels</b> using AWS AppSync, Postmark and Firebase Cloud Messaging.</li>
+        <li>Integrated <b>event-driven notifications</b> for <b>4 tag lifecycle events</b> (creation, transfer, deletion, missing-tag).</li>
+        <li>Implemented <b>configurable notification preferences</b> resolving recipients at user and department level.</li>
+        <li>Engineered <b>asynchronous job processing</b> with BullMQ and Redis, tracking status, retries, errors and timestamps for every delivery.</li>
+      </ul>
+      <div class="chips"><span class="chip">Node.js</span><span class="chip">AWS AppSync</span><span class="chip">Redis</span><span class="chip">BullMQ</span><span class="chip">FCM</span><span class="chip">Postmark</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker mono">02 · Projects</div>
+    <h2>Things I've Built</h2>
+    <div class="projects">
+
+      <div class="card project">
+        <div class="row">
+          <h3>QueryMind: AI Text-to-SQL Copilot</h3>
+          <div class="plinks">
+            <a class="plink mono" href="https://github.com/anubhavraj4u/querymind" target="_blank">GitHub ↗</a>
+            <a class="plink mono" href="https://querymind-web-psv8.onrender.com/" target="_blank">Live Demo ↗</a>
+          </div>
+        </div>
+        <div class="date mono">Jul 2026 – Present</div>
+        <ul class="points">
+          <li>Full-stack copilot that turns plain-English questions into <b>validated, read-only SQL</b>, deployed on Render and Neon.</li>
+          <li><b>Schema-retrieval (RAG) pipeline</b> mixing keyword and embedding scoring with foreign-key expansion.</li>
+          <li>Hardened REST API: SQL validation, read-only transactions, rate limiting, SSRF protection and automated SQL repair.</li>
+          <li>Dockerized, with a <b>3-job GitHub Actions CI/CD pipeline</b> running 60+ tests.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><b>97.3%</b><span>context recall</span></div>
+          <div class="metric"><b>85.9%</b><span>top-3 table recall</span></div>
+          <div class="metric"><b>~54%</b><span>less schema sent to the LLM</span></div>
+        </div>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">Gemini API</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
+      </div>
+
+      <div class="card project">
+        <div class="row">
+          <h3>Scalable Deep Packet Inspection System</h3>
+          <div class="plinks">
+            <a class="plink mono" href="https://github.com/anubhavraj4u/Scalable-Deep-Packet-Inspection" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="date mono">Aug 2025 – Dec 2025</div>
+        <ul class="points">
+          <li>Multithreaded <b>C++17 DPI engine</b> that analyzes PCAP network traffic with zero external dependencies.</li>
+          <li>Bounds-checked parsers for Ethernet/VLAN, IPv4, TCP and UDP, with five-tuple flow tracking and TCP reassembly.</li>
+          <li>Classifies encrypted HTTPS traffic using <b>TLS SNI, HTTP Host and DNS</b>, enforcing block, log and allow rules.</li>
+          <li>8-thread producer-consumer pipeline, validated by <b>270+ unit tests</b>, 200K-input fuzzing and ASan/TSan CI.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><b>1.3M</b><span>packets/sec (~1.9 Gbps)</span></div>
+          <div class="metric"><b>17</b><span>apps identified via 56 signatures</span></div>
+          <div class="metric"><b>270+</b><span>unit tests</span></div>
+        </div>
+        <div class="chips"><span class="chip">C++17</span><span class="chip">Multithreading</span><span class="chip">TCP/IP</span><span class="chip">TLS/SNI</span><span class="chip">PCAP</span><span class="chip">CMake</span></div>
+      </div>
+
+      <div class="card project">
+        <div class="row">
+          <h3>Real-Time Strategic Chess Game</h3>
+          <div class="plinks">
+            <a class="plink mono" href="https://github.com/anubhavraj4u/Strategic-Chess-Game" target="_blank">GitHub ↗</a>
+            <a class="plink mono" href="https://strategic-chess-game.onrender.com/" target="_blank">Live Demo ↗</a>
+          </div>
+        </div>
+        <div class="date mono">Jan 2026 – Apr 2026</div>
+        <ul class="points">
+          <li>Real-time multiplayer chess over <b>WebSockets (Socket.io)</b> with a custom JavaScript chess engine.</li>
+          <li>In-browser <b>Minimax AI with Alpha-Beta pruning</b> and piece-square tables.</li>
+          <li>Server-authoritative rooms with room codes, live spectators and a 30-second reconnection window.</li>
+          <li><b>LLM opponent</b> via any OpenAI-compatible API, with move validation, retries and fallback to the local AI.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><b>4</b><span>AI difficulty levels</span></div>
+          <div class="metric"><b>1–4</b><span>ply search depth</span></div>
+          <div class="metric"><b>6</b><span>special chess rules</span></div>
+        </div>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Socket.io</span><span class="chip">OpenAI API</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker mono">03 · Skills</div>
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <div class="card"><h4 class="mono">Languages</h4><div class="chips"><span class="chip">C++</span><span class="chip">C</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span></div></div>
+      <div class="card"><h4 class="mono">Frameworks</h4><div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Socket.io</span><span class="chip">C++ STL</span></div></div>
+      <div class="card"><h4 class="mono">Databases &amp; Tools</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">CMake</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Firebase</span></div></div>
+      <div class="card"><h4 class="mono">AI</h4><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Gemini API</span><span class="chip">OpenAI API</span></div></div>
+      <div class="card"><h4 class="mono">Core CS</h4><div class="chips"><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">Operating Systems</span><span class="chip">Computer Networks</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="kicker mono">04 · Highlights</div>
+    <h2>Achievements &amp; Leadership</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Achievements</h3>
+        <ul class="points ach">
+          <li><b>1758 LeetCode rating</b>, 1200+ problems solved across LeetCode, Codeforces and GeeksforGeeks</li>
+          <li><b>Top 1.5%</b> of 1.11 million candidates in JEE Main 2023</li>
+          <li><b>State Rank 2</b>, Overall Rank 92 in the SilverZone International Olympiad of Mathematics</li>
+          <li><b>Best Leadership Student Award</b>, 2020</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Logistics Executive, SAE DTU</h3>
+        <ul class="points ach">
+          <li>Managed logistics for <b>DTU TechFest</b>: 10,000+ attendees over 3 days</li>
+          <li>Coordinated <b>5–6 teams</b> with zero major disruptions</li>
+          <li>Oversaw <b>3 vendors</b> and resource allocation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="edu" style="margin-top:20px">
+      <div class="card">
+        <div class="row"><h3>B.Tech, Software Engineering</h3><span class="date mono">2023 – 2027</span></div>
+        <div class="role">Delhi Technological University, New Delhi · CGPA 8.36</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="kicker mono">05 · Contact</div>
+    <h2>Let's talk.</h2>
+    <p>I'm looking for software engineering roles. My inbox is always open.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="mailto:anubhavraj4u@gmail.com">anubhavraj4u@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/anubhavraj4u/" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/anubhavraj4u" target="_blank">GitHub</a>
+    </div>
+    <div class="copy mono">© 2026 Anubhav Raj</div>
+  </div>
+</footer>
+
+</body>
+</html>
